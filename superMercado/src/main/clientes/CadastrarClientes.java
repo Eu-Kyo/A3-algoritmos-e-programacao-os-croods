@@ -38,6 +38,7 @@ public class CadastrarClientes {
         arrumarNome();
         System.out.print("Digite o CPF do cliente: ");
         this.cpf = sc.nextLine();
+        arrumarCpf();
         System.out.print("Digite o telefone do cliente: ");
         this.telefone = sc.nextLine();
         System.out.print("Digite o email do cliente: ");
