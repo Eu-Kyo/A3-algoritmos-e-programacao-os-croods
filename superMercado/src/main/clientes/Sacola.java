@@ -25,7 +25,7 @@ public class Sacola {
         int cod;
 
         do{
-            listaProd.imprimir();
+            listaProd.imprimirCod();
             System.out.println("> Qual produto deseja adicionar na sacola? (Código)");
             System.out.println("==================================================="); 
             cod = sc.nextInt();
