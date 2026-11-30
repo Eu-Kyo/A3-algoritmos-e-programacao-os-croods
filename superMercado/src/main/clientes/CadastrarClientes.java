@@ -35,6 +35,7 @@ public class CadastrarClientes {
         Scanner sc = new Scanner(System.in);
         System.out.print("Digite o nome do cliente: ");
         this.nome = sc.nextLine();
+        arrumarNome();
         System.out.print("Digite o CPF do cliente: ");
         this.cpf = sc.nextLine();
         System.out.print("Digite o telefone do cliente: ");
@@ -73,7 +74,9 @@ public class CadastrarClientes {
         if (this.nome == null || this.nome.isEmpty()) {
             throw new IllegalArgumentException("O nome não pode ser nulo ou vazio.");
         }
-        this.nome = this.nome.replaceAll("\\s+", " ").trim();
+        this.nome = this.nome.trim();
+        this.nome = this.nome.replaceAll("\\s+", " ");
+        
 
         return this.nome;
     }
