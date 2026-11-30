@@ -80,4 +80,17 @@ public class CadastrarClientes {
 
         return this.nome;
     }
+    private String arrumarCpf() {
+        if (this.cpf == null || this.cpf.isEmpty()){
+            throw new IllegalArgumentException("O CPF não pode ser nulo ou vazio");
+        }
+        if (this.cpf.length() != 11) {
+            throw new IllegalArgumentException("O CPF não pode conter . ou -, por favor, insira apenas os 11 números do CPF");
+        }
+        this.cpf = this.cpf.trim();
+        this.cpf = this.cpf.replaceAll("\\s+", "");
+        this.cpf = this.cpf.replace(".", "").replace("-", "");
+
+        return this.cpf;
+    }
 }
