@@ -35,8 +35,10 @@ public class CadastrarClientes {
         Scanner sc = new Scanner(System.in);
         System.out.print("Digite o nome do cliente: ");
         this.nome = sc.nextLine();
+        arrumarNome();
         System.out.print("Digite o CPF do cliente: ");
         this.cpf = sc.nextLine();
+        arrumarCpf();
         System.out.print("Digite o telefone do cliente: ");
         this.telefone = sc.nextLine();
         System.out.print("Digite o email do cliente: ");
@@ -73,8 +75,23 @@ public class CadastrarClientes {
         if (this.nome == null || this.nome.isEmpty()) {
             throw new IllegalArgumentException("O nome não pode ser nulo ou vazio.");
         }
-        this.nome = this.nome.replaceAll("\\s+", " ").trim();
+        this.nome = this.nome.trim();
+        this.nome = this.nome.replaceAll("\\s+", " ");
+        
 
         return this.nome;
+    }
+    private String arrumarCpf() {
+        if (this.cpf == null || this.cpf.isEmpty()){
+            throw new IllegalArgumentException("O CPF não pode ser nulo ou vazio");
+        }
+        if (this.cpf.length() != 11) {
+            throw new IllegalArgumentException("O CPF não pode conter . ou -, por favor, insira apenas os 11 números do CPF");
+        }
+        this.cpf = this.cpf.trim();
+        this.cpf = this.cpf.replaceAll("\\s+", "");
+        this.cpf = this.cpf.replace(".", "").replace("-", "");
+
+        return this.cpf;
     }
 }
