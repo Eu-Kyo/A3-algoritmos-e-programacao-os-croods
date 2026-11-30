@@ -15,8 +15,12 @@ public class Produto {
         this.nome = nome;
         this.preco = preco;
     }
+    //  codProd = posição do item na sacola, útil para organização; id = posição única do produto conforme foi adicionado, útil para a pesquisa
+    public void imprimirID(int codProd){
+        System.out.println("ID: "+ id + " | Nome: " + nome + " | Preço:" + preco);
+    }
 
-    public void imprimir(int codProd){  // esse codProd é a posição do produto na lista, por enquanto ta dando erro
-        System.out.println("ID: "+ id + " | Nome: " + nome + " | Preço:" + preco);                      // ID = unico para o produto,útil pra parte de pesquisa de produtos
+    public void imprimirCod(int codProd){
+        System.out.println("COD: "+ codProd + " | Nome: " + nome + " | Preço:" + preco);
     }
 }

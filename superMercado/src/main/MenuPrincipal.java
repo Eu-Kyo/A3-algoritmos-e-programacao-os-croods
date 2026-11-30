@@ -35,7 +35,7 @@ public class MenuPrincipal {
             sc.nextLine();
             
             switch (opcao) {
-                case 1 -> listaProd.imprimir();
+                case 1 -> listaProd.imprimirID();
                 case 2 -> menuCli.menu();
                 case 3 -> sacola.adicionar();
                 case 4 -> menuAdm.AdmMenu();

@@ -54,20 +54,36 @@ public class ListaProdutos{
     public void removerProduto(){   // Depois da escolhe do produto, ele é removido da lista
 
     }
-    public void imprimir(){
+    public void imprimirCod(){
         carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
         Screen.clear();
         Scanner sc = new Scanner(System.in);
-        System.out.println("=====| PRODUTOS EM ESTOQUE |=====");
+        System.out.println("=====| PRODUTOS EM ESTOQUE (COD) |=====");
         for(int i = 0; i < qntd; i++){
-            lista[i].imprimir(i);
+            lista[i].imprimirID(i);
+        }
+//        System.out.println("Digite (0) para sair");
+//        int opcao = sc.nextInt();
+//        if (opcao == 0) {
+//            new MenuPrincipal().exibirMenu();
+//        }
+        
+    }
+
+    public void imprimirID(){
+        carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
+        Screen.clear();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=====| PRODUTOS EM ESTOQUE (ID) |=====");
+        for(int i = 0; i < qntd; i++){
+            lista[i].imprimirID(i);
         }
         System.out.println("Digite (0) para sair");
         int opcao = sc.nextInt();
         if (opcao == 0) {
             new MenuPrincipal().exibirMenu();
         }
-        
+
     }
 
     public void buscar(){
