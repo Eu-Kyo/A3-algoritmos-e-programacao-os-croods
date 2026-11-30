@@ -94,3 +94,4 @@ public class CadastrarClientes {
         return this.cpf;
     }
 }
+System.out.println("HelloWorld")
