@@ -1,5 +1,8 @@
-nome;preco;id
+nome;preco;idProd
+Item0;0.0;0
 Arroz;12.0;1
-Feijão;10.0;2
+Feijão;8.0;2
 Macarrão;7.0;3
-Ovos;12.0;5
+Yakult;3.0;4
+Macarrão;8.0;5
+Açúcar;5.0;6

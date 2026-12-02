@@ -1,25 +1,25 @@
 package src.main.estoque;
 public class Produto {
-    String nome;
+    public String nome;
     double preco;
-    int id;
+    private int idProd;
 
     public Produto(){}
 
-    public Produto(String nome, double preco, int id){
+    public Produto(String nome, double preco){
         this.nome = nome;
         this.preco = preco;
-        this.id = id;
-    }
-        public Produto(String nome, double preco){
-        this.nome = nome;
-        this.preco = preco;
-    }
-    //  codProd = posição do item na sacola, útil para organização; id = posição única do produto conforme foi adicionado, útil para a pesquisa
-    public void imprimirID(int codProd){
-        System.out.println("ID: "+ id + " | Nome: " + nome + " | Preço:" + preco);
     }
 
+    public  int getIdProd(){
+        return idProd;
+    }
+    public void setIdProd(int idProd){
+        this.idProd = idProd;
+    }
+    public void imprimirID(){           // idProd é definido no próprio produto, diferente do codProd
+        System.out.println("ID: "+ idProd + " | Nome: " + nome + " | Preço:" + preco);
+    }
     public void imprimirCod(int codProd){
         System.out.println("COD: "+ codProd + " | Nome: " + nome + " | Preço:" + preco);
     }

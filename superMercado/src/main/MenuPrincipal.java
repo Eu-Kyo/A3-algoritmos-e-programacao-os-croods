@@ -8,15 +8,18 @@ import src.main.clientes.Sacola;
 import src.main.estoque.ListaProdutos;
 
 public class MenuPrincipal {
-    public MenuPrincipal(){}
+    public MenuPrincipal(){
+        ListaProdutos listaProd = new ListaProdutos();
+        listaProd.carregarDados();
+    }
 
     public void exibirMenu() {
         Scanner sc = new Scanner(System.in);
         int opcao;
 
         AcessarMenuAdmin menuAdm = new AcessarMenuAdmin();
-        ListaProdutos listaProd = new ListaProdutos();
-        MenuClientes menuCli = new MenuClientes();
+        ListaProdutos listaProd = new ListaProdutos();      // Eu já chamei o listaprodutos no construtor.. eu posso remover daqui?
+        MenuClientes menuCli = new MenuClientes();          // Se sim, então eu posso adicionar tudo isso no construtor
         ListaClientes listaCli = new ListaClientes();
         Sacola sacola = new Sacola();
         
