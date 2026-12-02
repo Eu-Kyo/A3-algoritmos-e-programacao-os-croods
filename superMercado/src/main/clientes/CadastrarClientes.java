@@ -8,9 +8,9 @@ public class CadastrarClientes {
     private String telefone;
     private String email;
     public int opcao;
+    Scanner sc = new Scanner(System.in);
     public void menu() {
         MenuPrincipal menuPrincipal = new MenuPrincipal();
-        Scanner sc = new Scanner(System.in);
         System.out.println("====| Menu de Cadastro de Clientes |====");
         System.out.println("========================================");
         System.out.println("1. Cadastrar Cliente");
@@ -33,11 +33,7 @@ public class CadastrarClientes {
 
     private void cadastrarCliente() {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Digite o nome do cliente: ");
-        this.nome = sc.nextLine();
         arrumarNome();
-        System.out.print("Digite o CPF do cliente: ");
-        this.cpf = sc.nextLine();
         arrumarCpf();
         System.out.print("Digite o telefone do cliente: ");
         this.telefone = sc.nextLine();
@@ -72,25 +68,35 @@ public class CadastrarClientes {
         while (opcao < 1 || opcao > 5);
     }
     private String arrumarNome() {
-        if (this.nome == null || this.nome.isEmpty()) {
-            throw new IllegalArgumentException("O nome não pode ser nulo ou vazio.");
-        }
-        this.nome = this.nome.trim();
-        this.nome = this.nome.replaceAll("\\s+", " ");
-        
+        do {
+            System.out.print("Digite o nome do cliente: ");
+            this.nome = sc.nextLine();
+            if (this.nome == null || this.nome.isEmpty()) {
+                IO.println("O nome não pode ser nulo ou vazio.");
+            }
+            this.nome = this.nome.trim();
+            this.nome = this.nome.replaceAll("\\s+", " ");
+        }while (this.nome.isEmpty());
 
         return this.nome;
     }
     private String arrumarCpf() {
-        if (this.cpf == null || this.cpf.isEmpty()){
-            throw new IllegalArgumentException("O CPF não pode ser nulo ou vazio");
-        }
-        if (this.cpf.length() != 11) {
-            throw new IllegalArgumentException("O CPF não pode conter . ou -, por favor, insira apenas os 11 números do CPF");
-        }
-        this.cpf = this.cpf.trim();
-        this.cpf = this.cpf.replaceAll("\\s+", "");
-        this.cpf = this.cpf.replace(".", "").replace("-", "");
+
+        do {
+            System.out.print("Digite o CPF do cliente: ");
+            this.cpf = sc.nextLine();
+            this.cpf = this.cpf.trim();
+            this.cpf = this.cpf.replaceAll("\\s+", "");
+            this.cpf = this.cpf.replace(".", "").replace("-", "");
+
+            if (this.cpf.isEmpty()) {
+                IO.println("O CPF não pode estar vazio");
+            }
+            else if (!this.cpf.matches("[0-9]{11}")) {
+                IO.println("O CPF precisa conter apenas 11 números");
+            }
+
+        } while (!this.cpf.matches("[0-9]{11}"));
 
         return this.cpf;
     }
