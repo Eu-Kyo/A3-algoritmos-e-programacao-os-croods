@@ -11,7 +11,6 @@ public class CadastrarClientes {
     Scanner sc = new Scanner(System.in);
     public void menu() {
         MenuPrincipal menuPrincipal = new MenuPrincipal();
-        Scanner sc = new Scanner(System.in);
         System.out.println("====| Menu de Cadastro de Clientes |====");
         System.out.println("========================================");
         System.out.println("1. Cadastrar Cliente");
