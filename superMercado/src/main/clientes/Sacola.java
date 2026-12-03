@@ -16,7 +16,6 @@ public class Sacola {
     public double precoFinal;
     static int qntd;
     ListaProdutos listaProd = new ListaProdutos();      // Carrego os dados direto no construtor
-    Map<Integer, Produto> mapQntProd = new HashMap<>();
 
     public Sacola(){
         sacola = new Produto[1000];
@@ -43,19 +42,14 @@ public class Sacola {
             //sc.nextLine();      // buffer wow
 
             Produto p = listaProd.buscarPorId(codProd);
-
-            Map<Integer, Produto> mapQntProd = new HashMap<>();
-
             if (p == null){
                 System.out.println("ERRO: Produto não encontrado! :(");
             } else if(qntd >= sacola.length){
                 System.out.println("ERRO: A Sacola está cheia! >:0");
             } else {
                 sacola[qntd] = p;
-                mapQntProd.put(p.getIdProd(), p);
                 qntd++;
                 System.out.println("> " + p.nome + " foi adicionado à Sacola! ;)");
-                System.out.println("DEBUG: " + mapQntProd.get(codProd).nome);
             }
             salvarSacola();
             imprimir();
@@ -65,18 +59,50 @@ public class Sacola {
     
     public void imprimir(){
         Screen.clear();
-        System.out.println("======| SACOLA |======");
-        for (int i = 0; i < qntd; i++){
-            sacola[i].imprimirCod(i + 1);   // Alternativa pra nn precisar definir o for como 0
+        carregarSacola();
+        if (qntd <= 1) {
+            System.out.println("\nSacola vazia! Adicione alguns produtos para começar. ^~^\n");
+        }else {
+            System.out.println("\n======| SACOLA |======");
+            for (int i = 1; i < qntd; i++) {
+                sacola[i].imprimirCod(i);   // Alternativa pra nn precisar definir o for como 0
+            }
         }
         System.out.println("======================");
     }
 
-    public void remover(){}
+    public void remover(){
+        Scanner sc = new Scanner(System.in);
+        do{
+            Screen.clear();
+            if(qntd <= 1) {
+                Screen.clear();
+                System.out.println("ERRO! A sacola está vazia! >:0\n");
+                break;
+            }
+            else {
+                imprimir();
+                System.out.println("\n> Qual item deseja remover? (COD)");
+                System.out.println("===================================");
+                int codProd = sc.nextInt();
+                //System.out.println("> " + sacola[codProd].nome + " foi removido!");
+                removerSacola(codProd);
+                salvarSacola();
+            }
 
-    public void salvarSacola() {      // salvar e finalizar são os mesmos? (não são)
-        // Aqui vai funcionar que nem o salvamento dos produtos criados
-        // Quando for chamado, vai ser criada um arquivo csv com a sacola
+        }while (true);
+    }
+
+    public void removerSacola(int codProd){
+        for(int i = codProd; i < qntd; i++){
+            sacola[i] = sacola[i+1];
+        }
+        qntd--;
+        salvarSacola();
+    }
+
+    public void salvarSacola() {
+
         Produto sacolaProd[] = new Produto[qntd];
         for (int i = 0; i < qntd; i++){
             sacolaProd[i] = sacola[i];
@@ -96,9 +122,6 @@ public class Sacola {
         for (int i = 0; i < qntd; i++) {
             double precoProd = sacola[i].getPreco();
             precoFinal += precoProd;
-            if(mapQntProd.containsValue(sacola[i].getIdProd())){
-                System.out.println("Se repete: " + sacola[i]);
-            }
         }
         return precoFinal;
     }
@@ -106,10 +129,9 @@ public class Sacola {
     public void imprimirFinal(){
         Screen.clear();
         do{
-            System.out.println("> Compra finalizada! :D");
-            System.out.println("=======================");
+            System.out.println("\n> Compra finalizada! :D");
             imprimir();
-            System.out.println("Preço final: "+ precoFinal);
+            System.out.println("> TOTAL: "+ precoFinal + "\n");
 
             break;
         }while (true);
@@ -127,7 +149,6 @@ public class Sacola {
             int opcao = sc.nextInt();
             switch (opcao){
                 case 1 -> {
-                    System.out.println("> Compra finalizada! :D");
                     calcularTotal();
                     imprimirFinal();
                     return;
