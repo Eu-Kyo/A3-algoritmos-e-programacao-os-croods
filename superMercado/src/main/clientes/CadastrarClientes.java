@@ -182,7 +182,7 @@ public class CadastrarClientes {
         return this.email;
     }
     private void salvarCliente() {
-        Path arquivo = Path.of("clientes.csv");
+        Path arquivo = Path.of("cadastrarClientes.csv");
 
         try {
             boolean precisaCabecalho =
@@ -214,7 +214,7 @@ public class CadastrarClientes {
         }
     }
     private void listarClientes() {
-        Path arquivo = Path.of("clientes.csv");
+        Path arquivo = Path.of("cadastrarClientes.csv");
 
         if (!Files.exists(arquivo)) {
             System.out.println("Nenhum cadastro encontrado.");
