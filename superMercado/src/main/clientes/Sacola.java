@@ -16,6 +16,7 @@ public class Sacola {
     public double precoFinal;
     static int qntd;
     ListaProdutos listaProd = new ListaProdutos();      // Carrego os dados direto no construtor
+    Map<Integer, Produto> mapQntProd = new HashMap<>();
 
     public Sacola(){
         sacola = new Produto[1000];
@@ -43,7 +44,7 @@ public class Sacola {
 
             Produto p = listaProd.buscarPorId(codProd);
 
-            Map<Integer, String> mapQntProd = new HashMap<>();
+            Map<Integer, Produto> mapQntProd = new HashMap<>();
 
             if (p == null){
                 System.out.println("ERRO: Produto não encontrado! :(");
@@ -51,8 +52,10 @@ public class Sacola {
                 System.out.println("ERRO: A Sacola está cheia! >:0");
             } else {
                 sacola[qntd] = p;
+                mapQntProd.put(p.getIdProd(), p);
                 qntd++;
                 System.out.println("> " + p.nome + " foi adicionado à Sacola! ;)");
+                System.out.println("DEBUG: " + mapQntProd.get(codProd).nome);
             }
             salvarSacola();
             imprimir();
@@ -93,6 +96,9 @@ public class Sacola {
         for (int i = 0; i < qntd; i++) {
             double precoProd = sacola[i].getPreco();
             precoFinal += precoProd;
+            if(mapQntProd.containsValue(sacola[i].getIdProd())){
+                System.out.println("Se repete: " + sacola[i]);
+            }
         }
         return precoFinal;
     }
@@ -104,6 +110,7 @@ public class Sacola {
             System.out.println("=======================");
             imprimir();
             System.out.println("Preço final: "+ precoFinal);
+
             break;
         }while (true);
 
