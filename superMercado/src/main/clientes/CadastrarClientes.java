@@ -1,13 +1,20 @@
 package src.main.clientes;
 import java.util.Scanner;
-
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.io.BufferedReader;
 import src.main.MenuPrincipal;
+
 public class CadastrarClientes {
     private String nome;
     private String cpf;
     private String telefone;
     private String email;
-    public int opcao;
+    int opcao;
     Scanner sc = new Scanner(System.in);
     public void menu() {
         MenuPrincipal menuPrincipal = new MenuPrincipal();
@@ -15,7 +22,8 @@ public class CadastrarClientes {
         System.out.println("========================================");
         System.out.println("1. Cadastrar Cliente");
         System.out.println("2. Checar Informação Própria");
-        System.out.println("3. Voltar");
+        System.out.println("3. Listar Clientes");
+        System.out.println("4. Sair para o Menu Principal");
         System.out.print("Escolha uma opção: ");
 
     do {
@@ -25,7 +33,9 @@ public class CadastrarClientes {
     switch (opcao) {
         case 1 -> cadastrarCliente();
         case 2 -> checarInformacaoPropria();
-        case 3 -> menuPrincipal.exibirMenu();
+        case 3 -> listarClientes();
+        case 4 -> menuPrincipal.exibirMenu();
+
         default -> System.out.println("Opção inválida.");
     }
 } while (opcao != 3);
@@ -36,8 +46,9 @@ public class CadastrarClientes {
         arrumarNome();
         arrumarCpf();
         arrumarTelefone();
-        arrumarNome();
+        arrumarEmail();
 
+        salvarCliente();
         System.out.println("Cliente cadastrado com sucesso!");
         menu();
     }
@@ -82,23 +93,24 @@ public class CadastrarClientes {
 
         do {
             System.out.print("Digite o CPF do cliente: ");
-            this.cpf = sc.nextLine();
-            this.cpf = this.cpf.trim();
-            this.cpf = this.cpf.replaceAll("\\s+", "");
+            this.cpf = sc.nextLine().trim();
+
             this.cpf = this.cpf.replace(".", "").replace("-", "");
 
             if (this.cpf.isEmpty()) {
-                IO.println("O CPF não pode estar vazio");
+                IO.println("O CPF não pode estar vazio.");
             }
             else if (!this.cpf.matches("[0-9]{11}")) {
-                IO.println("O CPF precisa conter apenas 11 números");
+                IO.println("O CPF precisa conter exatamente 11 números.");
             }
-            if (temNumerosRepetidos()); {
-                IO.println("CPF inválido, todos os dígitos são idênticos");
+            else if (temNumerosRepetidos()) {
+                IO.println("CPF inválido: todos os dígitos são idênticos.");
             }
-            validarCpf();
+            else if (!validarCpf()) {
+                IO.println("CPF inválido. Os dígitos verificadores não conferem.");
+            }
 
-        } while (!this.cpf.matches("[0-9]{11}"));
+        } while (!this.cpf.matches("[0-9]{11}") || temNumerosRepetidos() || !validarCpf());
         IO.println("CPF cadastrado com sucesso!");
         return this.cpf;
     }
@@ -110,7 +122,6 @@ public class CadastrarClientes {
                 return false;
             }
         }
-
         return true;
     }
     private boolean validarCpf() {
@@ -169,5 +180,66 @@ public class CadastrarClientes {
         } while (!this.email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"));
         IO.println("E-mail cadastrado com sucesso!");
         return this.email;
+    }
+    private void salvarCliente() {
+        Path arquivo = Path.of("clientes.csv");
+
+        try {
+            boolean precisaCabecalho =
+                    !Files.exists(arquivo) || Files.size(arquivo) == 0;
+
+            try (BufferedWriter writer = Files.newBufferedWriter(
+                    arquivo,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND)) {
+
+                if (precisaCabecalho) {
+                    writer.write("nome;cpf;telefone;email");
+                    writer.newLine();
+                }
+
+                writer.write(this.nome + ";" +
+                        this.cpf + ";" +
+                        this.telefone + ";" +
+                        this.email);
+
+                writer.newLine();
+            }
+
+            System.out.println("Cliente salvo no arquivo!");
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar cliente: " + e.getMessage());
+        }
+    }
+    private void listarClientes() {
+        Path arquivo = Path.of("clientes.csv");
+
+        if (!Files.exists(arquivo)) {
+            System.out.println("Nenhum cadastro encontrado.");
+            return;
+        }
+
+        try (BufferedReader reader = Files.newBufferedReader(arquivo)) {
+
+            String linha;
+
+            // Skip the header
+            reader.readLine();
+
+            while ((linha = reader.readLine()) != null) {
+                String[] dados = linha.split(";", -1);
+
+                System.out.println("-------------------------");
+                System.out.println("Nome: " + dados[0]);
+                System.out.println("CPF: " + dados[1]);
+                System.out.println("Telefone: " + dados[2]);
+                System.out.println("Email: " + dados[3]);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Erro ao ler arquivo: " + e.getMessage());
+        }
     }
 }
