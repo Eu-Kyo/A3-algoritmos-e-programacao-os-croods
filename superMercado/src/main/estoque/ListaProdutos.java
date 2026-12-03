@@ -11,15 +11,14 @@ import src.main.Screen;
 
 public class ListaProdutos{
     public Produto lista[];
-    public int qntd;    
+    public int qntd;
 
     public ListaProdutos(){
         lista = new Produto[100];
         qntd = 0;
-        carregarDados();
     }
 
-    public void cadastrar(){        // Cadastra o produto pelo código, depois o adicionando à lista
+    public void cadastrar(){
         carregarDados();
         Screen.clear();
         Scanner sc = new Scanner(System.in);
@@ -29,17 +28,43 @@ public class ListaProdutos{
         String nome = sc.nextLine();
         System.out.println("> Qual o preço do Produto?");
         Double preco = sc.nextDouble();
-        System.out.println("> Qual o ID unico do Produto?");
-        int id = sc.nextInt();
 
-        Produto p = new Produto(nome, preco, id);    
+        Produto p = new Produto(nome, preco);
         adicionar(p);
         salvar();
     } 
 
     public void adicionar(Produto p){        // Adiciona o produto à lista de produtos(ADM)
+        p.setIdProd(proximoId());
         lista[qntd] = p;
         qntd++;
+    }
+    private int proximoId(){    // Percorre toda a lista(baseado na quantidade), verificando se o indice atual é maior que o anterior.
+        int maior = 0;          // Se for maior, retorna o indice maior + 1, o que permite definir o proximo ID
+        for (int i = 0; i < qntd; i++){
+            if (lista[i].getIdProd() > maior){
+                maior = lista[i].getIdProd();
+            }
+        }
+        return maior + 1;
+    }
+
+    public Produto buscarPorId(int id){
+        for (int i = 1; i < qntd; i++){
+            if(lista[i].getIdProd() == id){
+                return lista[i];
+            }
+        }
+        return null;
+    }
+
+    public int indicePorId(int id){     // Percorre a lista e retorna o indice do produto correspondente
+        for (int i = 1; i < qntd; i++){
+            if (lista[i].getIdProd() == id){
+                return i;
+            }
+        }
+        return 0;           // 0 para exibir o menu (por isso o Csv e o for começam em 1)
     }
 
     public void alterar(){}
@@ -54,22 +79,34 @@ public class ListaProdutos{
     public void removerProduto(){   // Depois da escolhe do produto, ele é removido da lista
 
     }
-    public void imprimir(){
+    public void imprimirCod(){          // Cod variável, relacionado com a posição na sacola
         carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
         Screen.clear();
-        Scanner sc = new Scanner(System.in);
-        System.out.println("=====| PRODUTOS EM ESTOQUE |=====");
-        for(int i = 0; i < qntd; i++){
-            lista[i].imprimir(i);
+        System.out.println("=====| PRODUTOS NA SACOLA |=====");
+        for(int i = 1; i < qntd; i++){
+            lista[i].imprimirCod(i);
         }
         System.out.println("Digite (0) para sair");
-        int opcao = sc.nextInt();
-        if (opcao == 0) {
-            new MenuPrincipal().exibirMenu();
-        }
-        
     }
 
+    public void imprimirID(){           // ID único relativo à ordem de criação. Mostra apenas os produtos criados
+        carregarDados();
+        Screen.clear();
+        do {
+            System.out.println("=====| PRODUTOS EM ESTOQUE |=====");
+            for (int i = 1; i < qntd; i++) {
+                lista[i].imprimirID();
+            }
+            Scanner sc = new Scanner(System.in);
+            // RESOLVER:
+            // talvez de pra arrumar e tirar essa repetição dos menus
+            System.out.println("Digite (0) para sair");
+
+            int opcao = sc.nextInt();
+            if (opcao == 0) {break;}
+            else {return;}
+        }while (true);
+    }
     public void buscar(){
         System.out.println("> ERRO: Função não implementada no momento!");
     }

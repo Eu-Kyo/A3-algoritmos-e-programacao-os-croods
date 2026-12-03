@@ -1,22 +1,26 @@
 package src.main.estoque;
 public class Produto {
-    String nome;
+    public String nome;
     double preco;
-    int id;
+    private int idProd;
 
     public Produto(){}
 
-    public Produto(String nome, double preco, int id){
-        this.nome = nome;
-        this.preco = preco;
-        this.id = id;
-    }
-        public Produto(String nome, double preco){
+    public Produto(String nome, double preco){
         this.nome = nome;
         this.preco = preco;
     }
 
-    public void imprimir(int codProd){  // esse codProd é a posição do produto na lista, por enquanto ta dando erro
-        System.out.println("ID: "+ id + " | Nome: " + nome + " | Preço:" + preco);                      // ID = unico para o produto,útil pra parte de pesquisa de produtos
+    public  int getIdProd(){
+        return idProd;
+    }
+    public void setIdProd(int idProd){
+        this.idProd = idProd;
+    }
+    public void imprimirID(){           // idProd é definido no próprio produto, diferente do codProd
+        System.out.println("ID: "+ idProd + " | Nome: " + nome + " | Preço:" + preco);
+    }
+    public void imprimirCod(int codProd){
+        System.out.println("COD: "+ codProd + " | Nome: " + nome + " | Preço:" + preco);
     }
 }

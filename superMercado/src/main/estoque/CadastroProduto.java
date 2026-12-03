@@ -44,7 +44,7 @@ public class CadastroProduto {
     }
 
     public void listar(){
-        listaProd.imprimir();
+        listaProd.imprimirID();
     }
 
 }
