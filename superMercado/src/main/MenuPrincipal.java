@@ -5,7 +5,7 @@ import src.main.administracao.AcessarMenuAdmin;
 import src.main.clientes.ListaClientes;
 import src.main.clientes.MenuClientes;
 import src.main.clientes.Sacola;
-import src.main.estoque.ListaProdutos;
+import src.main.estoque.*;
 
 public class MenuPrincipal {
     public MenuPrincipal(){
@@ -20,6 +20,7 @@ public class MenuPrincipal {
         AcessarMenuAdmin menuAdm = new AcessarMenuAdmin();
         ListaProdutos listaProd = new ListaProdutos();      // Eu já chamei o listaprodutos no construtor.. eu posso remover daqui?
         MenuClientes menuCli = new MenuClientes();          // Se sim, então eu posso adicionar tudo isso no construtor
+        MenuProdutos menuProd = new MenuProdutos();
         ListaClientes listaCli = new ListaClientes();
         Sacola sacola = new Sacola();
         
@@ -40,7 +41,7 @@ public class MenuPrincipal {
             switch (opcao) {
                 case 1 -> listaProd.imprimirID();
                 case 2 -> menuCli.menu();
-                case 3 -> sacola.adicionar();
+                case 3 -> menuProd.menu();
                 case 4 -> menuAdm.AdmMenu();
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida. Tente novamente.");

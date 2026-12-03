@@ -92,18 +92,20 @@ public class ListaProdutos{
     public void imprimirID(){           // ID único relativo à ordem de criação. Mostra apenas os produtos criados
         carregarDados();
         Screen.clear();
-        System.out.println("=====| PRODUTOS EM ESTOQUE |=====");
-        for(int i = 1; i < qntd; i++){
-            lista[i].imprimirID();
-        }
-        Scanner sc = new Scanner(System.in);
-        // RESOLVER:
-        // Se usar o imprimirID na sacola, fica dando erro pois volta para o menu principal
-        System.out.println("Digite (0) para sair");
-        int opcao = sc.nextInt();
-        if (opcao == 0) {
-            new MenuPrincipal().exibirMenu();
-        }
+        do {
+            System.out.println("=====| PRODUTOS EM ESTOQUE |=====");
+            for (int i = 1; i < qntd; i++) {
+                lista[i].imprimirID();
+            }
+            Scanner sc = new Scanner(System.in);
+            // RESOLVER:
+            // talvez de pra arrumar e tirar essa repetição dos menus
+            System.out.println("Digite (0) para sair");
+
+            int opcao = sc.nextInt();
+            if (opcao == 0) {break;}
+            else {return;}
+        }while (true);
     }
     public void buscar(){
         System.out.println("> ERRO: Função não implementada no momento!");

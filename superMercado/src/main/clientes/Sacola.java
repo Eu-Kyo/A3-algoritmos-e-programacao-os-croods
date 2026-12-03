@@ -26,7 +26,7 @@ public class Sacola {
         int codProd;
 
         do {
-            listaProd.imprimirCod();
+            listaProd.imprimirID();
             System.out.println("> Qual produto deseja adicionar na sacola? (ID)");
             System.out.println("===================================================");
             codProd = sc.nextInt();
@@ -45,6 +45,7 @@ public class Sacola {
                 qntd++;
                 System.out.println("> " + p.nome + " foi adicionado à Sacola! ;)");
             }
+            salvarSacola();
             imprimir();
         }
         while(true);
@@ -61,7 +62,13 @@ public class Sacola {
 
     public void remover(){}
 
-    public void salvar(){}      // salvar e finalizar são os mesmos?
+    public void salvarSacola() {      // salvar e finalizar são os mesmos? (não são)
+        // Aqui vai funcionar que nem o salvamento dos produtos criados
+        // Quando for chamado, vai ser criada um arquivo csv com a sacola
+
+    }
+
+    public void carregarSacola(){}
 
     public void finalizar(){}
 }
