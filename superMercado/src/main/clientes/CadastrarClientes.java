@@ -182,7 +182,7 @@ public class CadastrarClientes {
         return this.email;
     }
     private void salvarCliente() {
-        Path arquivo = Path.of("cadastrarClientes.csv");
+        Path arquivo = Path.of("./superMercado/src/main/csv/cadastrarClientes.csv");
 
         try {
             boolean precisaCabecalho =

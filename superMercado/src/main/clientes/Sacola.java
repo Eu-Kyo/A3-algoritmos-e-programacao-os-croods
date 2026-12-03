@@ -2,26 +2,33 @@ package src.main.clientes;
 /*  
     Classe pra separar o controle do Estoque (admin) com o controle da Sacola(cliente)
 */
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
+import src.main.CsvUtil;
 import src.main.Screen;
 import src.main.estoque.ListaProdutos;
 import src.main.estoque.Produto;
 
 public class Sacola {
     public Produto sacola[];
+    public double precoFinal;
     static int qntd;
     ListaProdutos listaProd = new ListaProdutos();      // Carrego os dados direto no construtor
 
     public Sacola(){
         sacola = new Produto[1000];
         qntd = 0;
+        precoFinal = 0;
         listaProd.carregarDados();
+        carregarSacola();
     }
 
     public void adicionar(){
         Screen.clear();
         listaProd.carregarDados();
+        carregarSacola();
         Scanner sc = new Scanner(System.in);
         int codProd;
 
@@ -35,6 +42,8 @@ public class Sacola {
             //sc.nextLine();      // buffer wow
 
             Produto p = listaProd.buscarPorId(codProd);
+
+            Map<Integer, String> mapQntProd = new HashMap<>();
 
             if (p == null){
                 System.out.println("ERRO: Produto não encontrado! :(");
@@ -65,10 +74,60 @@ public class Sacola {
     public void salvarSacola() {      // salvar e finalizar são os mesmos? (não são)
         // Aqui vai funcionar que nem o salvamento dos produtos criados
         // Quando for chamado, vai ser criada um arquivo csv com a sacola
+        Produto sacolaProd[] = new Produto[qntd];
+        for (int i = 0; i < qntd; i++){
+            sacolaProd[i] = sacola[i];
+        }
+        CsvUtil.salvar(sacolaProd, "./superMercado/src/main/csv/sacola.csv");
+    }
+
+    public void carregarSacola(){
+        Produto[] sacolaProd = CsvUtil.ler("./superMercado/src/main/csv/sacola.csv", Produto.class);
+        for (int i = 0; i < sacolaProd.length; i++){
+            sacola[i] = sacolaProd[i];
+        }
+        qntd = sacolaProd.length;
+    }
+
+    public double calcularTotal() {
+        for (int i = 0; i < qntd; i++) {
+            double precoProd = sacola[i].getPreco();
+            precoFinal += precoProd;
+        }
+        return precoFinal;
+    }
+
+    public void imprimirFinal(){
+        Screen.clear();
+        do{
+            System.out.println("> Compra finalizada! :D");
+            System.out.println("=======================");
+            imprimir();
+            System.out.println("Preço final: "+ precoFinal);
+            break;
+        }while (true);
 
     }
 
-    public void carregarSacola(){}
-
-    public void finalizar(){}
+    public void finalizar(){
+        Screen.clear();
+        System.out.println("============================");
+        System.out.println("> Deseja finalizar a compra?");
+        do{
+            System.out.println("1. Sim");
+            System.out.println("0. Sair");
+            Scanner sc = new Scanner(System.in);
+            int opcao = sc.nextInt();
+            switch (opcao){
+                case 1 -> {
+                    System.out.println("> Compra finalizada! :D");
+                    calcularTotal();
+                    imprimirFinal();
+                    return;
+                }
+            }
+            if(opcao==0){break;}
+        }
+        while (true);
+    }
 }

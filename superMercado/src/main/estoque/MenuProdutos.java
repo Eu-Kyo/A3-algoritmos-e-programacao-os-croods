@@ -14,7 +14,7 @@ public class MenuProdutos {
         System.out.println("==========| COMPRAS |==========");
         System.out.println("===============================");
         System.out.println("1. Adicionar na Sacola");
-        System.out.println("2. Listar Produtos");
+        System.out.println("2. Listar Sacola");
         System.out.println("3. Remover Produto");
         System.out.println("4. Finalizar a Compra");
         System.out.println("0. Voltar ao Menu Principal");
@@ -25,7 +25,7 @@ public class MenuProdutos {
             case 1 -> sacola.adicionar();
             case 2 -> sacola.imprimir();
             case 3 -> sacola.remover();
-            case 4 -> sacola.salvarSacola();
+            case 4 -> sacola.finalizar();
             case 0 -> Voltar();
             default -> Voltar();
     }
