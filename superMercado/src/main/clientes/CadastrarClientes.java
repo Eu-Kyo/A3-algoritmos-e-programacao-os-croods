@@ -242,5 +242,4 @@ public class CadastrarClientes {
             System.out.println("Erro ao ler arquivo: " + e.getMessage());
         }
     }
-    IO.println ("hello world")
 }
