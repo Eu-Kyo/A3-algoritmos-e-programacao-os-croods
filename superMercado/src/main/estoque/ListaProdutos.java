@@ -50,7 +50,7 @@ public class ListaProdutos{
         lista[pos] = p;
         qntd++;
     }
-    private int proximoId(){    // Percorre todo o array verificando se o ID está disponível
+    private int proximoId(){    // Percorre to do o array verificando se o ID está disponível
         int id = 1;             // Caso esteja, ele retorna e consigo adicionar um produto no lugar
         while (buscarPorId(id) != null){
             id++;
@@ -139,7 +139,7 @@ public class ListaProdutos{
         salvar();
     }
 //    public void imprimirCod(){          // Cod variável, relacionado com a posição na sacola
-//        carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
+//        carregarDados();                // Carregar os dados antes de chamar qualquer méto do relacionado com a lista, senão mostra a lista desatualizada
 //        Screen.clear();
 //        System.out.println("=====| PRODUTOS NA SACOLA |=====");
 //        for(int i = 1; i < qntd; i++){

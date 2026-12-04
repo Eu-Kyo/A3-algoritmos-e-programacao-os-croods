@@ -150,6 +150,7 @@ public class Sacola {
             int opcao = sc.nextInt();
             switch (opcao){
                 case 1 -> {
+                    System.out.println("> Compra finalizada! :D");
                     calcularTotal();
                     imprimirFinal();
                     return;
