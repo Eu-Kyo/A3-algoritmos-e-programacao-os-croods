@@ -14,18 +14,21 @@ public class MenuProdutos {
         System.out.println("==========| COMPRAS |==========");
         System.out.println("===============================");
         System.out.println("1. Adicionar na Sacola");
-        System.out.println("2. Listar Sacola");
-        System.out.println("3. Remover Produto");
-        System.out.println("4. Finalizar a Compra");
+        System.out.println("2. Procurar por ID");
+        System.out.println("3. Listar Sacola");
+        System.out.println("4. Remover Produto");
+        System.out.println("5. Finalizar a Compra");
         System.out.println("0. Voltar ao Menu Principal");
             
         int opcao = sc.nextInt();
 
         switch (opcao) {        // Acessar a Sacola
             case 1 -> sacola.adicionar();
-            case 2 -> sacola.imprimir();
-            case 3 -> sacola.remover();
-            case 4 -> sacola.finalizar();
+            case 2 -> listaProd.buscar();
+            case 3 -> sacola.imprimir();
+            case 4 -> sacola.remover();
+            case 5 -> sacola.finalizar();
+            case 6 -> listaProd.alterar();
             case 0 -> Voltar();
             default -> Voltar();
     }
