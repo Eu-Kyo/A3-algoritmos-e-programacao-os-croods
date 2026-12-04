@@ -131,7 +131,8 @@ public class Sacola {
         do{
             System.out.println("\n> Compra finalizada! :D");
             imprimir();
-            System.out.println("> TOTAL: "+ precoFinal + "\n");
+            System.out.println("> TOTAL: "+ precoFinal);
+            System.out.println("> Quantidade: "+ qntd);
 
             break;
         }while (true);

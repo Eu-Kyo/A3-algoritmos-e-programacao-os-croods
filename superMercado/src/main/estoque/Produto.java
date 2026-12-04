@@ -15,6 +15,7 @@ public class Produto {
         return idProd;
     }
     public Double getPreco(){return preco;}
+    public void setPreco(double preco){this.preco = preco;}
     public void setIdProd(int idProd){
         this.idProd = idProd;
     }

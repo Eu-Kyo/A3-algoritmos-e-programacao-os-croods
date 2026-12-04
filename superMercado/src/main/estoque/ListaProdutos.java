@@ -35,18 +35,27 @@ public class ListaProdutos{
     } 
 
     public void adicionar(Produto p){        // Adiciona o produto à lista de produtos(ADM)
+        if (qntd >= lista.length){
+            System.out.println("\n> ERRO: Estoque cheio! x0\n");
+            return;
+        }
         p.setIdProd(proximoId());
-        lista[qntd] = p;
+        int pos = 1;    // o indice 0 fica pra um objeto vazio(que nem na sacola)
+        while (pos < qntd && lista[pos].getIdProd() < p.getIdProd()){
+            pos++;      // Repete enquanto a posição e o id do produto atual forem menores que o produto criado
+        }
+        for (int i = qntd; i > pos; i--){
+            lista[i] = lista[i-1];
+        }
+        lista[pos] = p;
         qntd++;
     }
-    private int proximoId(){    // Percorre toda a lista(baseado na quantidade), verificando se o indice atual é maior que o anterior.
-        int maior = 0;          // Se for maior, retorna o indice maior + 1, o que permite definir o proximo ID
-        for (int i = 0; i < qntd; i++){
-            if (lista[i].getIdProd() > maior){
-                maior = lista[i].getIdProd();
-            }
+    private int proximoId(){    // Percorre todo o array verificando se o ID está disponível
+        int id = 1;             // Caso esteja, ele retorna e consigo adicionar um produto no lugar
+        while (buscarPorId(id) != null){
+            id++;
         }
-        return maior + 1;
+        return id;              // Fazendo assim, ele consegue "preencher" os buracos livres
     }
 
     public Produto buscarPorId(int id){
@@ -67,27 +76,77 @@ public class ListaProdutos{
         return 0;           // 0 para exibir o menu (por isso o Csv e o for começam em 1)
     }
 
-    public void alterar(){}
+    public void alterar(){
+        Scanner sc = new Scanner(System.in);
+        imprimirID();
+        System.out.println("> Qual produto deseja alterar?");
+        int id = sc.nextInt();
+        System.out.println("> Qual o novo preço?");
+        double novoPreco = sc.nextDouble();
+
+        if(alterarProd(id, novoPreco)){
+            System.out.println("Alterado com sucesso! XD");
+        }else{
+            System.out.println("Produto não encontrado D:");
+        }
+    }
+    public boolean alterarProd(int id, double novoPreco){
+        Produto p = buscarPorId(id);
+        if(p == null || novoPreco < 0){return false;}
+        p.setPreco(novoPreco);
+        salvar();
+        return true;
+    }
 
     public void remover(){          // Interação com usuário para escolher o produto a ser removido
-        System.out.println("Tchau Produto");
-        AcessarMenuAdmin menuAdmin = new AcessarMenuAdmin();        // o certo é não precisar de senha, vou resolver isso depois
-        menuAdmin.AdmMenu();
+        Scanner sc = new Scanner(System.in);
+        do {
+            Screen.clear();
+            carregarDados();
 
+            int op = sc.nextInt();
+            if (op == 0){break;}
+
+            if (qntd <= 1){
+                Screen.clear();
+                System.out.println("\n ERRO! O Estoque está sem produtos... :/");
+                return;
+            }else{
+                imprimirID();
+                System.out.println("\nQual produto deseja remover do Estoque? (COD)");
+                System.out.println("===============================================");
+                int idProd = sc.nextInt();
+                removerProduto(idProd);
+                salvar();
+            }
+        }while (true);
     }
 
-    public void removerProduto(){   // Depois da escolhe do produto, ele é removido da lista
-
-    }
-    public void imprimirCod(){          // Cod variável, relacionado com a posição na sacola
-        carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
-        Screen.clear();
-        System.out.println("=====| PRODUTOS NA SACOLA |=====");
-        for(int i = 1; i < qntd; i++){
-            lista[i].imprimirCod(i);
+    public void removerProduto(int idProd){   // Depois da escolhe do produto, ele é removido da lista
+        int indice = -1;
+        if (idProd > 0){
+            indice = indicePorId(idProd);
         }
-        System.out.println("Digite (0) para sair");
+        if (indice == -1){
+            System.out.println("ERRO! Produto não encontrado. :x");
+            return;
+        }
+        for (int i = indice; i < qntd-1; i++){
+            lista[i] = lista[i+1];
+        }
+        lista[qntd-1] = null;                   // Serve pra limpar o último produto depois da remoção
+        qntd--;
+        salvar();
     }
+//    public void imprimirCod(){          // Cod variável, relacionado com a posição na sacola
+//        carregarDados();                // Carregar os dados antes de chamar qualquer método relacionado com a lista, senão mostra a lista desatualizada
+//        Screen.clear();
+//        System.out.println("=====| PRODUTOS NA SACOLA |=====");
+//        for(int i = 1; i < qntd; i++){
+//            lista[i].imprimirCod(i);
+//        }
+//        System.out.println("Digite (0) para sair");
+//    }
 
     public void imprimirID(){           // ID único relativo à ordem de criação. Mostra apenas os produtos criados
         carregarDados();
@@ -108,7 +167,14 @@ public class ListaProdutos{
         }while (true);
     }
     public void buscar(){
-        System.out.println("> ERRO: Função não implementada no momento!");
+        carregarDados();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("> Qual ID deseja procurar?");
+        int id = sc.nextInt();
+
+        Produto p = buscarPorId(id);
+        if (p == null){System.out.println("ERRO: Produto não encontado.");}
+        else {p.imprimirID();}
     }
 
     public void salvar(){
